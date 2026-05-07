@@ -1,0 +1,122 @@
+<UserControl x:Class="SimHub.LapLogger.Settings.SimHubLapLoggerPluginUI"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:viewmodels="clr-namespace:SimHub.LapLogger.ViewModels"
+             xmlns:styles="clr-namespace:SimHub.Plugins.Styles;assembly=SimHub.Plugins"
+             mc:Ignorable="d" d:DataContext="{d:DesignInstance viewmodels:SimHubLapLoggerPluginUIModel}"
+             d:DesignHeight="600" d:DesignWidth="800">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+    </UserControl.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="0">
+
+            <styles:SHSection Title="Lap Logger - General">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="180" />
+                        <ColumnDefinition Width="320" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto" />
+                        <RowDefinition Height="auto" />
+                        <RowDefinition Height="auto" />
+                        <RowDefinition Height="auto" />
+                        <RowDefinition Height="auto" />
+                    </Grid.RowDefinitions>
+
+                    <Label Grid.Row="0" Grid.Column="0">Enabled</Label>
+                    <CheckBox Grid.Row="0" Grid.Column="1" Margin="4" VerticalAlignment="Center"
+                              IsChecked="{Binding Enabled, UpdateSourceTrigger=PropertyChanged}" />
+
+                    <Label Grid.Row="1" Grid.Column="0">Database type</Label>
+                    <ComboBox Grid.Row="1" Grid.Column="1" Margin="4"
+                              ItemsSource="{Binding DatabaseTypes}"
+                              SelectedItem="{Binding DatabaseType, UpdateSourceTrigger=PropertyChanged}" />
+
+                    <Label Grid.Row="2" Grid.Column="0">Auto-create tables</Label>
+                    <CheckBox Grid.Row="2" Grid.Column="1" Margin="4" VerticalAlignment="Center"
+                              IsChecked="{Binding AutoCreateTables, UpdateSourceTrigger=PropertyChanged}" />
+
+                    <Label Grid.Row="3" Grid.Column="0">Session timeout (seconds)</Label>
+                    <TextBox Grid.Row="3" Grid.Column="1" Margin="4"
+                             Text="{Binding SessionTimeoutSeconds, UpdateSourceTrigger=PropertyChanged}" />
+
+                    <Label Grid.Row="4" Grid.Column="0">Minimum lap time (seconds)</Label>
+                    <TextBox Grid.Row="4" Grid.Column="1" Margin="4"
+                             Text="{Binding MinimumLapTimeSeconds, UpdateSourceTrigger=PropertyChanged}" />
+                </Grid>
+            </styles:SHSection>
+
+            <styles:SHSection Title="MySQL / MariaDB"
+                              Visibility="{Binding IsMySqlSelected, Converter={StaticResource BoolToVisibility}}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="180" />
+                        <ColumnDefinition Width="320" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto" />
+                        <RowDefinition Height="auto" />
+                        <RowDefinition Height="auto" />
+                        <RowDefinition Height="auto" />
+                        <RowDefinition Height="auto" />
+                    </Grid.RowDefinitions>
+
+                    <Label Grid.Row="0" Grid.Column="0">Host</Label>
+                    <TextBox Grid.Row="0" Grid.Column="1" Margin="4"
+                             Text="{Binding MySqlHost, UpdateSourceTrigger=PropertyChanged}" />
+
+                    <Label Grid.Row="1" Grid.Column="0">Port</Label>
+                    <TextBox Grid.Row="1" Grid.Column="1" Margin="4"
+                             Text="{Binding MySqlPort, UpdateSourceTrigger=PropertyChanged}" />
+
+                    <Label Grid.Row="2" Grid.Column="0">Database</Label>
+                    <TextBox Grid.Row="2" Grid.Column="1" Margin="4"
+                             Text="{Binding MySqlDatabase, UpdateSourceTrigger=PropertyChanged}" />
+
+                    <Label Grid.Row="3" Grid.Column="0">Username</Label>
+                    <TextBox Grid.Row="3" Grid.Column="1" Margin="4"
+                             Text="{Binding MySqlUsername, UpdateSourceTrigger=PropertyChanged}" />
+
+                    <Label Grid.Row="4" Grid.Column="0">Password</Label>
+                    <PasswordBox x:Name="MySqlPasswordBox" Grid.Row="4" Grid.Column="1" Margin="4"
+                                 PasswordChanged="MySqlPasswordBox_OnPasswordChanged" />
+                </Grid>
+            </styles:SHSection>
+
+            <styles:SHSection Title="SQLite"
+                              Visibility="{Binding IsSqliteSelected, Converter={StaticResource BoolToVisibility}}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="180" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto" />
+                    </Grid.RowDefinitions>
+
+                    <Label Grid.Row="0" Grid.Column="0">Database file</Label>
+                    <TextBox Grid.Row="0" Grid.Column="1" Margin="4"
+                             Text="{Binding SqliteFilePath, UpdateSourceTrigger=PropertyChanged}" />
+                    <styles:SHButtonSecondary Grid.Row="0" Grid.Column="2" Margin="4"
+                                              Click="BrowseSqlite_Click">Browse...</styles:SHButtonSecondary>
+                </Grid>
+            </styles:SHSection>
+
+            <styles:SHSection Title="Actions">
+                <StackPanel Orientation="Vertical">
+                    <StackPanel Orientation="Horizontal">
+                        <styles:SHButtonSecondary Margin="4" Click="TestConnection_Click">Test connection</styles:SHButtonSecondary>
+                        <styles:SHButtonPrimary Margin="4" Click="ApplySettings_Click">Apply settings</styles:SHButtonPrimary>
+                    </StackPanel>
+                    <TextBlock Margin="4" TextWrapping="Wrap" Text="{Binding StatusMessage}" />
+                </StackPanel>
+            </styles:SHSection>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
